@@ -1,0 +1,66 @@
+let cart = [];
+
+// Функция добавления в корзину
+function addToCart(name, price) {
+    cart.push({ name, price });
+    updateCartUI();
+}
+
+// Функция удаления из корзины
+function removeFromCart(index) {
+    // Удаляем элемент по индексу
+    cart.splice(index, 1);
+    updateCartUI();
+}
+
+// Обновление интерфейса корзины
+function updateCartUI() {
+    const itemsDiv = document.getElementById('cart-items');
+    const totalSpan = document.getElementById('total-amount');
+    
+    itemsDiv.innerHTML = '';
+    
+    let total = 0;
+
+    if (cart.length === 0) {
+        itemsDiv.innerHTML = '<p style="color:#999; font-style:italic;">Корзина пуста. Добавьте что-нибудь вкусное!</p>';
+        totalSpan.textContent = '0 ₽';
+        document.getElementById('checkout-btn').disabled = true;
+        return;
+    }
+
+    document.getElementById('checkout-btn').disabled = false;
+
+    cart.forEach((item, index) => {
+        total += item.price;
+        
+        const row = document.createElement('div');
+        row.className = 'cart-item-row';
+        
+        row.innerHTML = `
+            <span class="cart-item-name">${item.name}</span>
+            <div>
+                <span class="cart-item-price">${item.price} ₽</span>
+                <button class="remove-btn" onclick="removeFromCart(${index})">&times;</button>
+            </div>
+        `;
+        itemsDiv.appendChild(row);
+    });
+
+    totalSpan.textContent = total + ' ₽';
+}
+
+// Обработка заказа (имитация)
+function checkout() {
+    if (cart.length === 0) {
+        alert('Ваш заказ пуст. Добавьте блюда из меню!');
+        return;
+    }
+    
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    alert(`Спасибо за заказ! Сумма к оплате: ${total} ₽. Администратор свяжется с вами для подтверждения.`);
+    
+    // Сброс корзины
+    cart = [];
+    updateCartUI();
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Delight — уютное кафе в центре города</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Декоративные кофейные зерна (фон) -->
+    <div class="coffee-beans-bg"></div>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">Café Delight</div>
+            <ul class="nav-links">
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#menu">Меню</a></li>
+                <li><a href="#location">Как найти</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div>
+            <h1>Вкус, который согревает</h1>
+            <p>Уютное кафе с домашней выпечкой и ароматным кофе в самом сердце города. Приходите за атмосферой и отличным настроением.</p>
+            <a href="#menu" class="btn">Заказать кофе</a>
+        </div>
+    </section>
+
+    <!-- О нас (Расширенный) -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">Наша история и философия</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p><strong>Café Delight открылся в 2021 году</strong>, когда мы поняли, что городу не хватает места, где можно просто выдохнуть. Мы не гонимся за трендами, мы создаем уют.</p>
+                    <p>Наш бариста прошел обучение в Италии, а шеф-кондитер печет круассаны по рецепту своей бабушки. Мы используем только арабику средней обжарки и фермерские сливки.</p>
+                    <div class="facts">
+                        <span>☕️ 100+ чашек кофе в день</span>
+                        <span>🥐 50+ круассанов вручную</span>
+                        <span>❤️ 1000+ довольных гостей</span>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <!-- Фото интерьера -->
+                    <img src="https://images.unsplash.com/photo-1556910103-1c0207ab7537?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Интерьер кафе">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Меню и Интерактив -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Наше меню</h2>
+
+            <!-- Блок корзины (теперь с удалением) -->
+            <div class="cart-panel">
+                <h3>Ваша корзина</h3>
+                <div id="cart-items" class="cart-list"></div>
+                <div class="cart-footer">
+                    <span class="total-label">Итого:</span>
+                    <span class="total-price" id="total-amount">0 ₽</span>
+                </div>
+                <button id="checkout-btn" class="checkout-btn" onclick="checkout()">Оформить заказ</button>
+            </div>
+
+            <div class="menu-grid">
+                <!-- КОФЕ -->
+                <article class="card coffee-type">
+                    <img src="https://images.unsplash.com/photo-1507993166491-c4378c0a90bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Эспрессо">
+                    <div class="card-body">
+                        <h3 class="card-title">Эспрессо</h3>
+                        <p class="card-desc">Классический крепкий кофе для бодрого утра.</p>
+                        <p class="card-price">180 ₽</p>
+                        <button class="add-btn" onclick="addToCart('Эспрессо', 180)">Добавить</button>
+                    </div>
+                </article>
+                <article class="card coffee-type">
+                    <img src="https://images.unsplash.com/photo-1514984879728-be0e2e5d5d18?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Капучино">
+                    <div class="card-body">
+                        <h3 class="card-title">Капучино</h3>
+                        <p class="card-desc">Нежная молочная пенка и насыщенный вкус.</p>
+                        <p class="card-price">250 ₽</p>
+                        <button class="add-btn" onclick="addToCart('Капучино', 250)">Добавить</button>
+                    </div>
+                </article>
+                <article class="card coffee-type">
+                    <img src="https://images.unsplash.com/photo-1545431990-25a2fc48e724?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Латте">
+                    <div class="card-body">
+                        <h3 class="card-title">Латте</h3>
+                        <p class="card-desc">Больше молока, мягкий сливочный вкус.</p>
+                        <p class="card-price">270 ₽</p>
+                        <button class="add-btn" onclick="addToCart('Латте', 270)">Добавить</button>
+                    </div>
+                </article>
+                <article class="card coffee-type">
+                    <img src="https://images.unsplash.com/photo-1617670857333-c83e178e8f37?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Раф">
+                    <div class="card-body">
+                        <h3 class="card-title">Раф кофе</h3>
+                        <p class="card-desc">Сливочный кофе с ванилью и сиропом.</p>
+                        <p class="card-price">320 ₽</p>
+                        <button class="add-btn" onclick="addToCart('Раф кофе', 320)">Добавить</button>
+                    </div>
+                </article>
+
+                <!-- ДЕСЕРТЫ -->
+                <article class="card dessert-type">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1dfa3f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Круассан">
+                    <div class="card-body">
+                        <h3 class="card-title">Круассан с миндалем</h3>
+                        <p class="card-desc">Хрустящая корочка и нежный миндальный крем.</p>
+                        <p class="card-price">180 ₽</p>
+                        <button class="add-btn" onclick="addToCart('Круассан с миндалем', 180)">Добавить</button>
+                    </div>
+                </article>
+                <article class="card dessert-type">
+                    <img src="https://images.unsplash.com/photo-1573305005128-652904712474?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Чизкейк">
+                    <div class="card-body">
+                        <h3 class="card-title">Нью-Йорк Чизкейк</h3>
+                        <p class="card-desc">Плотный, сливочный, классический вкус.</p>
+                        <p class="card-price">290 ₽</p>
+                        <button class="add-btn" onclick="addToCart('Нью-Йорк Чизкейк', 290)">Добавить</button>
+                    </div>
+                </article>
+                 <article class="card dessert-type">
+                    <img src="https://images.unsplash.com/photo-1585110396075-b866f5b82158?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Брауни">
+                    <div class="card-body">
+                        <h3 class="card-title">Шоколадный брауни</h3>
+                        <p class="card-desc">Влажный шоколадный кекс с мороженым.</p>
+                        <p class="card-price">220 ₽</p>
+                        <button class="add-btn" onclick="addToCart('Шоколадный брауни', 220)">Добавить</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как нас найти -->
+    <section id="location" class="location-section">
+        <div class="container">
+            <h2 class="section-title">Как нас найти</h2>
+            <div class="location-grid">
+                <div class="loc-info">
+                    <h3>📍 Наш адрес</h3>
+                    <p class="address-text">г. Москва, ул. Арбат, д. 42, стр. 1</p>
+                    <p class="address-hint">Вход со двора, ищите вывеску с кофейным зерном.</p>
+                    
+                    <h3 style="margin-top: 30px;">🗺 Как добраться</h3>
+                    <ol class="directions">
+                        <li>Выходите из метро «Арбатская» (выход к Старому Арбату).</li>
+                        <li>Идите прямо по пешеходной улице 7 минут.</li>
+                        <li>Поверните во второй двор налево — мы там!</li>
+                    </ol>
+                </div>
+                <div class="loc-map">
+                    <!-- Заглушка карты (можно заменить на iframe от Яндекс/Google) -->
+                    <div class="map-placeholder">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <span>Карта района</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты (нижний блок) -->
+    <footer class="contacts">
+        <div class="container">
+            <h2>Приходите в гости!</h2>
+            <p style="margin: 20px 0;">Мы ждём вас каждый день с 9:00 до 22:00</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <p>г. Москва, ул. Арбат, д. 42</p>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <p>+7 (999) 123-45-67</p>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">✉️</span>
+                    <p>hello@cafedelight.ru</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
